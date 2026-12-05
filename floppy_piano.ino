@@ -16,18 +16,31 @@ const int E_note = 4;
 const int F_note = 5;
 const int G_note = 6;
 const int A_note = 7;
-//const int H_note = 8;
+const int H_note = 8;
 
-int keyboard [] = {C_note, D_note, E_note, F_note, G_note, A_note}
+struct note {
+  const int button;
+  const int sound_Hz;
+};
 
-void button_handler(uint8_t button)
+struct note notes [] = {{C_note, C}, {D_note, D}, {E_note, E}, {F_note, F}, {G_note, G}, {A_note, A}      };
+ 
+//D_note, E_note, F_note, G_note, A_note}
+
+void button_handler()
 {
-    while (digitalRead(C_note) == LOW)
+  
+  for (int button = 0; button < sizeof(notes)/sizeof(notes[0]); button ++)
+  {
+     Serial.println("Wybrano nute " + String(notes[button].button));
+    while (digitalRead(notes[button].button) == LOW)
     {
-      tone(pwmPin, C);
+      tone(pwmPin, notes[button].sound_Hz);
     }
       
       noTone(pwmPin);
+  }
+  
 }
 
 void setup() {
@@ -45,8 +58,8 @@ void setup() {
 
 void loop() {
   // put your main code here, to run repeatedly:
-
-
+    button_handler();
+/*
     if (digitalRead(C_note) == LOW) 
     {
         while (digitalRead(C_note) == LOW)
@@ -106,7 +119,7 @@ void loop() {
           
           noTone(pwmPin);
     }
-            
+    */        
 }
 
 
@@ -153,7 +166,7 @@ void loop() {
       {
 
       
-        Serial.println("Wybrano nute F");
+        v
         while (digitalRead(F_note) == HIGH)
         {
           tone(pwmPin, F);
