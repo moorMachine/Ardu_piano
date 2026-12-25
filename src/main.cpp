@@ -18,14 +18,17 @@ const int G_note = 6;
 const int A_note = 7;
 const int H_note = 8;
 
+const int C_note_test = A7;
+
 struct note {
   const int button;
   const int sound_Hz;
 };
 
-struct note notes [] = {{C_note, C}, {D_note, D}, {E_note, E}, {F_note, F}, {G_note, G}, {A_note, A}      };
+struct note notes [] = {{C_note_test, C}, {D_note, D}, {E_note, E}, {F_note, F}, {G_note, G}, {A_note, A}      };
  
 //D_note, E_note, F_note, G_note, A_note}
+
 
 void button_handler()
 {
@@ -58,8 +61,10 @@ void setup() {
   pinMode(A4, OUTPUT); 
   pinMode(A5, OUTPUT); 
   pinMode(A6, OUTPUT); 
-  pinMode(A7, OUTPUT); 
-            
+  // pinMode(A7, OUTPUT); 
+     
+  pinMode(C_note_test, INPUT); 
+
   for(int i = 2; i<8; i++)
   {
      pinMode(i, INPUT_PULLUP); // INPUT_PULLUP
@@ -110,44 +115,44 @@ void loop() {
     digitalWrite(A7, LOW);
     delay(1000); */
 
-    while (1)
-    {
-      Serial.println("Hello dude!");
-      delay(500);
-        digitalWrite(A1, HIGH);
-        delay(500);
-       digitalWrite(A1, LOW);
-      delay(500);
-        digitalWrite(A2, HIGH);
-                delay(500);
-               digitalWrite(A2, LOW);
-      delay(500);
+    // while (1)
+    // {
+    //   Serial.println("Hello dude!");
+    //   delay(500);
+    //     digitalWrite(A1, HIGH);
+    //     delay(500);
+    //    digitalWrite(A1, LOW);
+    //   delay(500);
+    //     digitalWrite(A2, HIGH);
+    //             delay(500);
+    //            digitalWrite(A2, LOW);
+    //   delay(500);
 
-        digitalWrite(A3, HIGH);
-                delay(500);
-               digitalWrite(A3, LOW);
-      delay(500);
+    //     digitalWrite(A3, HIGH);
+    //             delay(500);
+    //            digitalWrite(A3, LOW);
+    //   delay(500);
 
-        digitalWrite(A4, HIGH);
-                delay(500);
-               digitalWrite(A4, LOW);
-      delay(500);
-        digitalWrite(A5, HIGH);
-                delay(500);
-               digitalWrite(A5, LOW);
-      delay(500);
-              delay(500);
-        digitalWrite(A0, HIGH);
-                delay(500);
-               digitalWrite(A0, LOW);
-      delay(500);
+    //     digitalWrite(A4, HIGH);
+    //             delay(500);
+    //            digitalWrite(A4, LOW);
+    //   delay(500);
+    //     digitalWrite(A5, HIGH);
+    //             delay(500);
+    //            digitalWrite(A5, LOW);
+    //   delay(500);
+    //           delay(500);
+    //     digitalWrite(A0, HIGH);
+    //             delay(500);
+    //            digitalWrite(A0, LOW);
+    //   delay(500);
 
-        digitalWrite(A7, HIGH);
-                delay(500);
-               digitalWrite(A7, LOW);
-      delay(500);
+    //     digitalWrite(A7, HIGH);
+    //             delay(500);
+    //            digitalWrite(A7, LOW);
+    //   delay(500);
 
-    }
+    // }
 
     /*
   digitalWrite(A0, HIGH);
